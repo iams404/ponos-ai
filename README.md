@@ -1,69 +1,77 @@
-![Ponos — Orquestre modelos de IA em grafos paralelos, sem servidores, sem contas.](assets/ponos-banner.svg)
+<div align="center">
+  <img src="assets/ponos-mark.svg" alt="Símbolo geométrico da Ponos" width="76" />
+  <h1>PONOS</h1>
+  <p><strong>Orquestração visual de modelos de IA por grafos.</strong></p>
+  <p>Gratuito · BYOK · Local-first · Sem conta Ponos</p>
+</div>
 
-# Ponos
+---
 
-**AI orchestration through parallel graphs.**
+Ponos é um ambiente visual para construir e executar **grafos acíclicos direcionados (DAGs)** que conectam modelos de IA, fontes de dados, requisições HTTP, transformações e validações.
 
-Orchestrate AI models in connected graphs — without requiring a Ponos account or a dedicated Ponos server.
+Em vez de limitar o trabalho a uma conversa linear, o canvas permite criar ramificações independentes, executar nós da mesma camada em paralelo e reunir resultados por portas nomeadas.
 
-Ponos is a visual workspace built around a node-based canvas. Nodes represent models, operations, inputs, and outputs; connections define how data moves through a workflow.
+Este repositório apresenta o projeto e sua documentação pública. **Ele não contém o código-fonte da aplicação.**
 
-Ponos is free to use. It is an independent project and is not part of Alikis Studios.
+## O que a Ponos faz
 
-## Core engines
+- Constrói fluxos visuais com nós conectáveis e portas de entrada/saída nomeadas.
+- Executa grafos completos, nós individuais ou subgrafos a partir de um nó.
+- Transmite progresso e conteúdo durante a execução.
+- Encaminha partes de respostas por saída completa, bloco de código, caminho JSON ou Regex.
+- Registra latência, tokens estimados e velocidade quando disponíveis.
+- Salva grafos localmente e permite importar/exportar pipelines em JSON.
+- Compila um grafo para TypeScript ou Python.
 
-| Engine | Role | Description |
-| --- | --- | --- |
-| **Iasmi** | Auto Architect | Turns a natural-language description into a connected workflow graph. |
-| **Eleini** | Conscious Arena | Consults three or more models in parallel and synthesizes their responses. |
-| **Loanna** | Guarded Browsing / Self Healing | Applies the project's Johnson–Henriques validation and self-correction process. |
-| **Edouardos** | Time Travel Debug | Works with immutable snapshots, forks, and execution differences. |
+## Quatro motores
 
-## The canvas
+| Motor | Função |
+| --- | --- |
+| **Iasmi** | Converte um objetivo em linguagem natural em uma proposta de grafo editável. |
+| **Eleini** | Executa de 2 a 4 modelos em paralelo e sintetiza as respostas com um modelo julgador. |
+| **Loanna** | Valida saídas com regras configuráveis e pode solicitar até duas tentativas de autocorreção. |
+| **Edouardos** | Registra snapshots, restaura ou bifurca execuções e compara resultados por diff. |
 
-Ponos workflows are assembled visually by adding nodes and connecting them.
+## Nós e operações
 
-Node types described in the current project include:
+O canvas inclui Input Source, Machine Input, GitHub Repository, HTTP Request, AI Node, Eleini Arena, Loanna Guard, Transform / Parser e Export Artifact.
 
-- **AI Node** — runs a selected model.
-- **Eleini** — coordinates parallel model consultation and synthesis.
-- **Loanna** — performs validation and self-correction.
-- **Code Transform** — transforms data or code.
-- **GitHub Repository** — brings repository content into a workflow.
-- **HTTP Request** — makes an HTTP request.
-- **Input Source** — supplies input data.
-- **Machine Input** — provides structured input modes:
-  - Batch / Array
-  - Feedback Loop
-  - Multi Slot
-  - Parameter Slab
-- **Output Dump** — intended to send workflow results to an external destination, such as a configured endpoint or webhook. **This node is still being added.**
+Transform / Parser pode mesclar entradas, remover Markdown, extrair blocos de código, interpretar JSON e aplicar Regex. HTTP Request oferece GET e POST. GitHub Repository permite selecionar arquivos de um repositório para carregar como contexto.
 
-Results can also be inspected in the formats supported by the interface, including preview, array, Markdown, JSON, and TXT.
+**Export Artifact consolida resultados para inspeção.** Não é um nó de envio externo por webhook.
 
-## Model connections
+## Machine Input
 
-Ponos follows a BYOK (Bring Your Own Key) approach: users connect their own provider credentials and choose from the models available through those connections.
+Machine Input repete o fluxo com entradas ou parâmetros organizados:
 
-The provider options described for the project include OpenAI, Gemini, Grok, Ollama, and open routes. Provider and model availability depends on the configured connection.
+- **Batch / Array:** processa itens separados por linha, divisor ou array JSON.
+- **Feedback Loop:** reexecuta o fluxo usando a saída do ciclo anterior.
+- **Multi-Slot:** fornece entradas nomeadas por portas independentes.
+- **Param Sweep:** testa combinações de temperaturas e system prompts.
 
-The project describes provider credentials as encrypted locally in the browser.
+Esses modos organizam execuções e experimentos; não fazem fine-tuning nem alteram os pesos de um modelo.
 
-## Studio tools
+## Provedores
 
-The canvas includes tools for arranging nodes, clearing outputs, compiling workflows to TypeScript or Python, importing and exporting pipelines, resetting the canvas, and adding nodes.
+OpenAI · Google Gemini · Anthropic · Groq · OpenRouter · Ollama local.
 
-## Template
+Ponos usa BYOK (*Bring Your Own Key*). As credenciais armazenadas no navegador são protegidas por Web Crypto com PBKDF2 e AES-GCM. Durante a execução, as credenciais necessárias são encaminhadas por requisição à camada de proxy da aplicação.
 
-- **Multimodel Code Audit**
+## Documentação
 
-## Project principles
+- [Arquitetura e execução dos grafos](docs/architecture.md)
+- [Os quatro motores](docs/engines.md)
+- [Catálogo de nós](docs/nodes.md)
+- [Machine Input em detalhe](docs/machine-input.md)
+- [Provedores, BYOK e segurança](docs/providers-security.md)
+- [Mapa da interface](docs/workspace.md)
+- [Blueprints e fluxos de exemplo](docs/blueprints.md)
 
-- Free to use.
-- No Ponos user account required.
-- Minimal, monochromatic visual identity with restrained details.
-- Greek references belong to the project's identity; they do not require decorative or overloaded layouts.
+## Acessar
 
-## Project status
+- **[Página da Ponos](https://iams404.github.io/ponos-ai/)**
+- **[Repositório público](https://github.com/iams404/ponos-ai)**
 
-Ponos is evolving. The descriptions above reflect the capabilities and interface elements documented so far. Features still being implemented are identified as such rather than presented as complete.
+---
+
+Ponos é um projeto independente e gratuito. A disponibilidade de modelos depende das credenciais e dos serviços configurados pelo usuário.
