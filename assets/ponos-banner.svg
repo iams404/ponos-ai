@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <linearGradient id="type" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#777777"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="#050505"/>
+<g transform="translate(112 110) scale(0.19)" fill="#fff" fill-rule="evenodd"><path d="M 767,314 744,290 713,260 684,232 654,204 625,176 596,148 567,120 538,92 509,64 480,36 451,8 422,36 393,64 364,92 335,120 306,148 277,176 248,204 219,232 190,260 159,290 136,314 159,338 190,368 219,396 248,424 277,452 306,480 335,508 364,536 393,564 422,592 451,620 480,648 509,620 538,592 567,564 596,536 625,508 654,480 684,452 713,424 744,396 767,372 744,348 713,318 684,290 654,262 625,234 596,206 567,178 538,150 509,122 480,94 451,66 422,94 393,122 364,150 335,178 306,206 277,234 248,262 219,290 190,318 159,348 136,372 159,396 190,426 219,454 248,482 277,510 306,538 335,566 364,594 393,622 422,650 451,678 480,706 509,678 538,650 567,622 596,594 625,566 654,538 684,510 713,482 744,454 767,430 Z"/></g>
+<text x="112" y="485" fill="url(#type)" font-family="Inter, Helvetica, Arial, sans-serif" font-size="58" font-weight="400" letter-spacing="0.2">Orquestre modelos de IA em grafos paralelos,</text>
+<text x="112" y="565" fill="url(#type)" font-family="Inter, Helvetica, Arial, sans-serif" font-size="58" font-weight="400" letter-spacing="0.2">sem servidores, sem contas.</text>
+<path d="M112 640 H1488" stroke="#303030" stroke-width="2"/>
+</svg>
