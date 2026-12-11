@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f0eb">
+  <meta name="description" content="Ponos é um ambiente visual e gratuito para orquestrar modelos de IA, integrações e transformações em grafos paralelos.">
+  <title>PONOS — Orquestração por grafos</title>
+  <style>
+    :root{--paper:#f1f0eb;--white:#faf9f6;--ink:#171717;--muted:#696963;--line:#d8d6cf;--dark:#171717;--darkline:#373737;--soft:#e7e5de;--max:1160px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+    .top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:relative;z-index:2}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:750;letter-spacing:.24em}
+    .brand img{width:35px;height:35px;object-fit:contain}
+    .links{display:flex;align-items:center;gap:28px;color:var(--muted);font-size:12px}
+    .links a:hover{color:var(--ink)}
+    .repo{border:1px solid var(--ink);padding:9px 15px;font-size:12px;letter-spacing:.02em}
+    .repo:hover{background:var(--ink);color:var(--white)}
+    .hero{padding:100px 0 92px;display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+    .eyebrow{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);display:flex;align-items:center;gap:12px}
+    .eyebrow:before{content:"";width:28px;height:1px;background:var(--muted)}
+    h1{font-size:clamp(42px,6vw,76px);line-height:.99;letter-spacing:-.065em;font-weight:650;margin:24px 0 22px;max-width:700px}
+    h1 span{color:#777771}
+    .lead{font-size:17px;line-height:1.7;color:#55554f;max-width:560px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 18px;background:var(--ink);color:white;font-size:12px;font-weight:650;border:1px solid var(--ink)}
+    .button.secondary{background:transparent;color:var(--ink)}
+    .button:hover{opacity:.78}
+    .diagram{background:#171717;min-height:390px;position:relative;overflow:hidden;padding:28px;border:1px solid #252525}
+    .diagram:before,.diagram:after{content:"";position:absolute;inset:0;pointer-events:none}
+    .diagram:before{background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(135deg,black,transparent 90%)}
+    .diagram-label{position:relative;z-index:1;color:#858580;font:10px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+    .diagram svg{position:relative;z-index:1;width:100%;height:auto;margin-top:22px}
+    .diagram-note{position:relative;z-index:1;color:#aaa9a2;font-size:11px;margin-top:12px}
+    .metrics{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0}
+    .metric{padding:0 24px;border-right:1px solid var(--line)}
+    .metric:first-child{padding-left:0}.metric:last-child{border:0}
+    .metric strong{display:block;font-size:22px;letter-spacing:-.04em;font-weight:620}
+    .metric span{font-size:11px;color:var(--muted)}
+    section.content{padding:92px 0}
+    .section-head{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:start;margin-bottom:34px}
+    .kicker{font:11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
+    h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.055em;line-height:1.04;font-weight:620;margin:0}
+    .section-intro{color:var(--muted);font-size:14px;max-width:600px;margin:14px 0 0}
+    .engines{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .engine{padding:24px 20px 26px 0;border-right:1px solid var(--line);margin-right:20px}
+    .engine:last-child{border:0;margin:0}
+    .number{font:10px ui-monospace,monospace;color:#8b8a83;letter-spacing:.1em}
+    .engine h3{font-size:17px;margin:30px 0 5px;letter-spacing:-.03em}
+    .engine b{font:10px ui-monospace,monospace;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+    .engine p{font-size:12px;color:var(--muted);line-height:1.7;margin:14px 0 0}
+    .dark-section{background:var(--dark);color:#f2f1ec}
+    .dark-section .kicker,.dark-section .section-intro{color:#a4a39c}
+    .dark-section .section-head{margin-bottom:40px}
+    .architecture{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--darkline);border:1px solid var(--darkline)}
+    .architecture article{background:var(--dark);padding:28px}
+    .architecture h3{font-size:16px;margin:0 0 10px}
+    .architecture p{font-size:12px;color:#a4a39c;line-height:1.8;margin:0}
+    .node-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+    .node{background:var(--paper);padding:22px}
+    .node small{font:10px ui-monospace,monospace;color:#88877f}
+    .node h3{font-size:14px;margin:12px 0 5px}
+    .node p{font-size:11px;color:var(--muted);line-height:1.7;margin:0}
+    .machine{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .mode{padding:22px;background:var(--white);border:1px solid var(--line);min-height:160px}
+    .mode h3{font-size:14px;margin:18px 0 8px}
+    .mode p{font-size:11px;color:var(--muted);line-height:1.7;margin:0}
+    .mode .num{font:10px ui-monospace,monospace;color:#85847e}
+    .provider-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+    .provider{border:1px solid var(--line);padding:10px 14px;font-size:11px;background:var(--white)}
+    .blueprints{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .blueprint{border:1px solid var(--line);padding:22px}
+    .blueprint h3{font-size:14px;margin:0 0 9px}
+    .blueprint p{font-size:11px;color:var(--muted);margin:0;line-height:1.7}
+    .docs-band{background:#e6e4dd;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:52px 0}
+    .docs-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
+    .docs-inner h2{font-size:28px}
+    .docs-inner p{font-size:12px;color:var(--muted);max-width:540px}
+    .doc-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+    .doc-links a{font-size:11px;border-bottom:1px solid #99978e;padding:5px 0;margin-right:16px}
+    footer{padding:32px 0;color:var(--muted);font-size:10px}
+    .foot{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    @media(max-width:900px){.hero{grid-template-columns:1fr;gap:34px;padding:70px 0}.diagram{min-height:300px}.engines{grid-template-columns:repeat(2,1fr)}.engine:nth-child(2){border-right:0}.engine:nth-child(3),.engine:nth-child(4){border-top:1px solid var(--line)}.node-grid{grid-template-columns:repeat(2,1fr)}.machine{grid-template-columns:repeat(2,1fr)}.section-head{grid-template-columns:1fr;gap:12px}}
+    @media(max-width:600px){.wrap{width:min(100% - 32px,var(--max))}.links{display:none}.top{height:64px}.hero{padding:54px 0}.diagram{padding:18px;min-height:250px}.metrics{grid-template-columns:1fr;gap:16px}.metric{padding:0;border:0}.content{padding:64px 0!important}.engines,.node-grid,.machine,.blueprints,.architecture{grid-template-columns:1fr}.engine{border-right:0;border-bottom:1px solid var(--line);margin:0;padding:20px 0}.engine h3{margin-top:14px}.engine:nth-child(2),.engine:nth-child(3),.engine:nth-child(4){border-top:0}.docs-inner,.foot{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="#"><img src="assets/ponos-mark.svg" alt=""><span>PONOS</span></a>
+      <nav class="links" aria-label="Navegação principal">
+        <a href="#motores">Motores</a><a href="#arquitetura">Arquitetura</a><a href="#nos">Nós</a><a href="#machine-input">Machine Input</a><a href="#documentacao">Documentação</a>
+      </nav>
+      <a class="repo" href="https://github.com/iams404/ponos-ai">Repositório ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Orquestração visual · BYOK · Local-first</div>
+          <h1>Modelos diferentes.<br><span>Um único grafo.</span></h1>
+          <p class="lead">Ponos é um ambiente visual para conectar modelos de IA, operações determinísticas e fontes de dados em fluxos que podem se ramificar, executar em paralelo e convergir.</p>
+          <div class="actions">
+            <a class="button" href="#arquitetura">Entender a arquitetura <span>↗</span></a>
+            <a class="button secondary" href="https://github.com/iams404/ponos-ai">Explorar o projeto</a>
+          </div>
+        </div>
+        <div class="diagram">
+          <div class="diagram-label">Representação de um fluxo DAG</div>
+          <svg viewBox="0 0 520 300" role="img" aria-label="Diagrama de um grafo com três ramificações paralelas que convergem">
+            <g fill="none" stroke="#777770" stroke-width="1.4">
+              <path d="M105 150 H170 M170 150 V58 H245 M170 150 H245 M170 150 V242 H245 M335 58 H390 V150 H430 M335 150 H430 M335 242 H390 V150"/>
+              <path d="M430 150 H466" stroke="#c9c8c1"/>
+            </g>
+            <g fill="#202020" stroke="#777770" stroke-width="1">
+              <rect x="20" y="119" width="85" height="62"/><rect x="245" y="28" width="90" height="60"/>
+              <rect x="245" y="120" width="90" height="60"/><rect x="245" y="212" width="90" height="60"/>
+              <rect x="430" y="119" width="70" height="62"/>
+            </g>
+            <g fill="#f1f0eb" font-family="ui-monospace,monospace" font-size="10" text-anchor="middle">
+              <text x="62" y="145">INPUT</text><text x="62" y="160" fill="#999">SOURCE</text>
+              <text x="290" y="53">MODEL A</text><text x="290" y="145">MODEL B</text><text x="290" y="237">MODEL C</text>
+              <text x="465" y="145">MERGE</text><text x="465" y="160" fill="#999">OUTPUT</text>
+            </g>
+            <g fill="#a8a79f"><circle cx="170" cy="150" r="3"/><circle cx="390" cy="150" r="3"/></g>
+            <g stroke="#aaa99f" stroke-width="1" fill="none"><path d="M15 14 H45 M15 14 V44 M505 286 H475 M505 286 V256"/></g>
+          </svg>
+          <div class="diagram-note">Uma entrada pode alimentar ramos independentes; resultados podem ser reunidos por portas nomeadas.</div>
+        </div>
+      </section>
+      <div class="metrics">
+        <div class="metric"><strong>4 motores</strong><span>Arquitetura, arena, validação e depuração</span></div>
+        <div class="metric"><strong>6 provedores</strong><span>Modelos remotos e execução local via Ollama</span></div>
+        <div class="metric"><strong>7 blueprints</strong><span>Estruturas prontas para adaptar no canvas</span></div>
+      </div>
+    </div>
+
+    <section class="content" id="motores">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">01 / Motores nativos</div>
+          <div><h2>Quatro capacidades.<br>Quatro papéis distintos.</h2><p class="section-intro">Os motores não são quatro nomes para a mesma função. Cada um resolve uma parte diferente do trabalho com grafos e modelos.</p></div>
+        </div>
+        <div class="engines">
+          <article class="engine"><div class="number">01 — IASMI</div><h3>Iasmi</h3><b>Auto Architect</b><p>Recebe um objetivo em linguagem natural e propõe um grafo com nós, portas e conexões para você revisar no canvas.</p></article>
+          <article class="engine"><div class="number">02 — ELEINI</div><h3>Eleini</h3><b>Conscious Arena</b><p>Executa de dois a quatro modelos em paralelo e encaminha as respostas bem-sucedidas a um modelo julgador para síntese.</p></article>
+          <article class="engine"><div class="number">03 — LOANNA</div><h3>Loanna</h3><b>Guarded Validation</b><p>Verifica saídas por schema JSON, termos, Regex e limite de caracteres; pode solicitar até duas tentativas de autocorreção.</p></article>
+          <article class="engine"><div class="number">04 — EDOUARDOS</div><h3>Edouardos</h3><b>Time-Travel Debug</b><p>Registra snapshots, permite restaurar ou bifurcar execuções e comparar resultados por diff linha a linha.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content dark-section" id="arquitetura">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">02 / Arquitetura</div>
+          <div><h2>O fluxo é a estrutura.<br>Não uma sequência fixa.</h2><p class="section-intro">Ponos executa grafos acíclicos direcionados. A ordem é calculada pelas dependências: nós da mesma camada podem executar em paralelo; camadas seguintes aguardam suas entradas.</p></div>
+        </div>
+        <div class="architecture">
+          <article><h3>Camadas topológicas</h3><p>O motor organiza nós por dependência, executa cada camada e detecta ciclos inválidos antes da execução.</p></article>
+          <article><h3>Portas nomeadas</h3><p>Conexões ligam portas específicas. Um nó pode receber diferentes campos e encaminhar partes selecionadas da resposta.</p></article>
+          <article><h3>Execução parcial</h3><p>Execute o grafo completo, apenas um nó ou o subgrafo downstream a partir de um nó escolhido.</p></article>
+          <article><h3>Streaming e telemetria</h3><p>Eventos atualizam o canvas durante a execução. Quando disponíveis, latência, tokens estimados e velocidade ficam associados aos nós.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" id="nos">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">03 / Catálogo</div>
+          <div><h2>Blocos que fazem<br>trabalhos diferentes.</h2><p class="section-intro">O canvas combina fontes, modelos, integrações, transformações, validação e consolidação de resultados.</p></div>
+        </div>
+        <div class="node-grid">
+          <article class="node"><small>INPUT / 01</small><h3>Input Source</h3><p>Texto inicial e arquivos anexados para alimentar o fluxo.</p></article>
+          <article class="node"><small>INPUT / 02</small><h3>Machine Input</h3><p>Entradas em lote, ciclos, slots nomeados ou combinações de parâmetros.</p></article>
+          <article class="node"><small>INPUT / 03</small><h3>GitHub Repository</h3><p>Seleciona arquivos de um repositório para carregar como contexto.</p></article>
+          <article class="node"><small>REQUEST / 04</small><h3>HTTP Request</h3><p>Requisições GET ou POST com URL, cabeçalhos e corpo configuráveis.</p></article>
+          <article class="node"><small>MODEL / 05</small><h3>AI Node</h3><p>Agente configurável por provedor, modelo, prompts, temperatura e tokens.</p></article>
+          <article class="node"><small>MODEL / 06</small><h3>Eleini Arena</h3><p>Consulta modelos em paralelo e sintetiza as respostas.</p></article>
+          <article class="node"><small>VALIDATION / 07</small><h3>Loanna Guard</h3><p>Validação determinística e autocorreção opcional.</p></article>
+          <article class="node"><small>TRANSFORM / 08</small><h3>Transform / Parser</h3><p>Mescla entradas, remove Markdown, extrai código, interpreta JSON ou aplica Regex.</p></article>
+          <article class="node"><small>OUTPUT / 09</small><h3>Export Artifact</h3><p>Consolida e apresenta o resultado recebido. Não é um webhook de envio externo.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" id="machine-input" style="background:#e8e6df;border-top:1px solid #d8d6cf;border-bottom:1px solid #d8d6cf">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">04 / Execução iterativa</div>
+          <div><h2>Machine Input.<br>Um fluxo, várias execuções.</h2><p class="section-intro">Machine Input organiza repetições e variações de entrada. Ele não faz fine-tuning nem altera os pesos dos modelos.</p></div>
+        </div>
+        <div class="machine">
+          <article class="mode"><div class="num">MODE 01</div><h3>Batch / Array</h3><p>Divide a entrada por linha, separador ou array JSON. Até 50 itens, com até três execuções simultâneas.</p></article>
+          <article class="mode"><div class="num">MODE 02</div><h3>Feedback Loop</h3><p>Reexecuta o fluxo com a saída anterior. Até cinco ciclos, com palavra-chave opcional de parada.</p></article>
+          <article class="mode"><div class="num">MODE 03</div><h3>Multi-Slot</h3><p>Define entradas independentes com portas de saída nomeadas para cada slot.</p></article>
+          <article class="mode"><div class="num">MODE 04</div><h3>Param Sweep</h3><p>Testa combinações de temperaturas e system prompts, com limite de 16 combinações.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">05 / Conexões</div>
+          <div><h2>Suas chaves.<br>Seus provedores.</h2><p class="section-intro">Ponos usa BYOK (Bring Your Own Key). O cofre local do navegador protege as credenciais armazenadas com Web Crypto, PBKDF2 e AES-GCM. Durante a execução, as credenciais necessárias são encaminhadas por requisição à camada de proxy da aplicação.</p>
+            <div class="provider-row"><span class="provider">OpenAI</span><span class="provider">Google Gemini</span><span class="provider">Anthropic</span><span class="provider">Groq</span><span class="provider">OpenRouter</span><span class="provider">Ollama local</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">06 / Blueprints</div>
+          <div><h2>Comece com uma estrutura.<br>Adapte ao seu problema.</h2><p class="section-intro">Os blueprints carregam grafos editáveis; são pontos de partida, não caixas fechadas.</p></div>
+        </div>
+        <div class="blueprints">
+          <article class="blueprint"><h3>Parallel Full-Stack RFC</h3><p>Um input alimenta três arquitetos em paralelo — backend, banco de dados e frontend — e consolida as respostas em uma RFC.</p></article>
+          <article class="blueprint"><h3>Code Audit &amp; Refactor</h3><p>Auditoria de código e refatoração trabalham com o mesmo código; os achados alimentam a geração do patch.</p></article>
+          <article class="blueprint"><h3>Multi-Agent Debate</h3><p>Dois modelos defendem posições diferentes; um terceiro sintetiza proposta e crítica.</p></article>
+          <article class="blueprint"><h3>Git Diff → PR</h3><p>Analisa um diff e prepara uma descrição de Pull Request.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="docs-band" id="documentacao">
+      <div class="wrap docs-inner">
+        <div><div class="kicker">07 / Documentação</div><h2>Conheça a ferramenta por dentro.</h2><p>Documentação organizada a partir da implementação: arquitetura, motores, nós, modos iterativos, provedores, interface e blueprints.</p>
+          <div class="doc-links">
+            <a href="https://github.com/iams404/ponos-ai/blob/main/docs/architecture.md">Arquitetura</a>
+            <a href="https://github.com/iams404/ponos-ai/blob/main/docs/engines.md">Motores</a>
+            <a href="https://github.com/iams404/ponos-ai/blob/main/docs/nodes.md">Nós</a>
+            <a href="https://github.com/iams404/ponos-ai/blob/main/docs/machine-input.md">Machine Input</a>
+            <a href="https://github.com/iams404/ponos-ai/blob/main/docs/providers-security.md">Provedores e segurança</a>
+            <a href="https://github.com/iams404/ponos-ai/blob/main/docs/workspace.md">Interface</a>
+            <a href="https://github.com/iams404/ponos-ai/blob/main/docs/blueprints.md">Blueprints</a>
+          </div>
+        </div>
+        <a class="button" href="https://github.com/iams404/ponos-ai">Ver repositório ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap foot"><span>PONOS — Projeto independente · Gratuito · BYOK</span><span>Identidade monocromática, detalhes contidos.</span></div></footer>
+</body>
+</html>
