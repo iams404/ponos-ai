@@ -1,3 +1,5 @@
+![Ponos — Orquestre modelos de IA em grafos paralelos, sem servidores, sem contas.](assets/ponos-banner.svg)
+
 # Ponos
 
 **AI orchestration through parallel graphs.**
