@@ -1,98 +1,67 @@
 # Ponos
 
-**AI Orchestration Studio**
+**AI orchestration through parallel graphs.**
 
-Orchestrate AI models in parallel graphs — without servers or user accounts.
+Orchestrate AI models in connected graphs — without requiring a Ponos account or a dedicated Ponos server.
 
-Ponos is a visual workspace for building connected AI workflows in a spatial canvas. Combine model providers, validation, code transformation, data inputs, and external outputs in a single pipeline.
+Ponos is a visual workspace built around a node-based canvas. Nodes represent models, operations, inputs, and outputs; connections define how data moves through a workflow.
 
-Connect OpenAI, Gemini, Claude, Grok, Ollama, or an open route using your own provider credentials (BYOK). Ponos also provides multimodel synthesis, deterministic validation, and browser-local encrypted credential storage.
-
-> Start with a blank canvas, or generate a workflow from a natural-language description with Iasmi.
+Ponos is free to use. It is an independent project and is not part of Alikis Studios.
 
 ## Core engines
 
-| Engine | Role | What it does |
+| Engine | Role | Description |
 | --- | --- | --- |
-| **Iasmi** | Auto Architect | Turns natural-language descriptions into connected workflow graphs. |
+| **Iasmi** | Auto Architect | Turns a natural-language description into a connected workflow graph. |
 | **Eleini** | Conscious Arena | Consults three or more models in parallel and synthesizes their responses. |
-| **Loanna** | Guarded Browsing / Self Healing | Provides Johnson–Henriques validation with self-correction. |
-| **Edouardos** | Time Travel Debug | Supports immutable snapshots, forks, and execution diffs. |
+| **Loanna** | Guarded Browsing / Self Healing | Applies the project's Johnson–Henriques validation and self-correction process. |
+| **Edouardos** | Time Travel Debug | Works with immutable snapshots, forks, and execution differences. |
 
-## Visual workflow canvas
+## The canvas
 
-Ponos uses a node-based canvas. Each node represents an operation or data source, and connections define how information moves through a workflow.
+Ponos workflows are assembled visually by adding nodes and connecting them.
 
-Available node families include:
+Node types described in the current project include:
 
-- **AI Node** — run a selected AI model.
-- **Eleini** — orchestrate parallel model consultation and synthesis.
-- **Loanna** — apply validation and self-correction.
-- **Code Transform** — transform workflow data into code.
-- **GitHub Repository** — use a repository as an input source.
-- **HTTP Request** — make HTTP requests as part of a workflow.
-- **Input Source** — provide workflow input.
-- **Machine Input** — provide structured inputs for model-training workflows and parameter experiments.
-- **Output Dump** — send results to an external destination, such as a configured endpoint or webhook.
+- **AI Node** — runs a selected model.
+- **Eleini** — coordinates parallel model consultation and synthesis.
+- **Loanna** — performs validation and self-correction.
+- **Code Transform** — transforms data or code.
+- **GitHub Repository** — brings repository content into a workflow.
+- **HTTP Request** — makes an HTTP request.
+- **Input Source** — supplies input data.
+- **Machine Input** — provides structured input modes:
+  - Batch / Array
+  - Feedback Loop
+  - Multi Slot
+  - Parameter Slab
+- **Output Dump** — intended to send workflow results to an external destination, such as a configured endpoint or webhook. **This node is still being added.**
 
-### Machine Input modes
+Results can also be inspected in the formats supported by the interface, including preview, array, Markdown, JSON, and TXT.
 
-- **Batch / Array**
-- **Feedback Loop**
-- **Multi Slot**
-- **Parameter Slab**
+## Model connections
 
-### Output handling
+Ponos follows a BYOK (Bring Your Own Key) approach: users connect their own provider credentials and choose from the models available through those connections.
 
-Workflow results can be inspected and exported in supported output formats. Output Dump is designed for external delivery: it attempts to send results to a configured destination that can receive them, such as an endpoint or webhook.
+The provider options described for the project include OpenAI, Gemini, Grok, Ollama, and open routes. Provider and model availability depends on the configured connection.
 
-## Model providers and BYOK
-
-Ponos lets users connect their own provider credentials instead of requiring a Ponos account.
-
-Supported connection options include:
-
-- OpenAI
-- Gemini
-- Claude
-- Grok
-- Ollama
-- Open routes
-
-Users can select available models and test provider connections. BYOK credentials are encrypted locally in the browser.
-
-Provider availability and model options depend on the configured provider and connection.
+The project describes provider credentials as encrypted locally in the browser.
 
 ## Studio tools
 
-- **Auto Loadout** — automatically arrange nodes on the canvas.
-- **Clear Outputs** — clear generated outputs.
-- **Compile** — compile a workflow to TypeScript or Python.
-- **Export Pipeline** — export a workflow.
-- **Import Pipeline** — import a workflow.
-- **Reset Canvas** — reset the current canvas.
-- **Add Node** — add nodes and operations to a workflow.
+The canvas includes tools for arranging nodes, clearing outputs, compiling workflows to TypeScript or Python, importing and exporting pipelines, resetting the canvas, and adding nodes.
 
-## Templates
+## Template
 
-- **Multimodel Code Audit** — a workflow template for reviewing code with multiple models.
+- **Multimodel Code Audit**
 
-## Getting started
+## Project principles
 
-1. Open Ponos.
-2. Connect one or more model providers using your own API credentials, or configure a supported local/open route.
-3. Test the connection and select the models you want to use.
-4. Start with a blank canvas or ask Iasmi to generate a graph from a description.
-5. Add nodes, connect them, configure the workflow, and execute it.
-6. Inspect, compile, export, or route the results as needed.
+- Free to use.
+- No Ponos user account required.
+- Minimal, monochromatic visual identity with restrained details.
+- Greek references belong to the project's identity; they do not require decorative or overloaded layouts.
 
-## Project information
+## Project status
 
-- **Project:** Ponos
-- **Repository:** Ponos AI
-- **Category:** AI orchestration / visual workflow studio
-- **Credential model:** Bring Your Own Key (BYOK)
-
----
-
-Ponos is an evolving project. Features, integrations, and supported models may change as development continues.
+Ponos is evolving. The descriptions above reflect the capabilities and interface elements documented so far. Features still being implemented are identified as such rather than presented as complete.
