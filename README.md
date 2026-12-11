@@ -8,16 +8,16 @@ Ponos is a visual workspace for building connected AI workflows in a spatial can
 
 Connect OpenAI, Gemini, Claude, Grok, Ollama, or an open route using your own provider credentials (BYOK). Ponos also provides multimodel synthesis, deterministic validation, and browser-local encrypted credential storage.
 
-> Start with a blank canvas, or generate a workflow from a natural-language description with Yasmin.
+> Start with a blank canvas, or generate a workflow from a natural-language description with Iasmi.
 
 ## Core engines
 
 | Engine | Role | What it does |
 | --- | --- | --- |
-| **Yasmin** | Auto Architect | Turns natural-language descriptions into connected workflow graphs. |
-| **Eleni** | Conscious Arena | Consults three or more models in parallel and synthesizes their responses. |
-| **Ioana** | Guarded Browsing / Self Healing | Provides Johnson–Henriques validation with self-correction. |
-| **Eudoardus** | Time Travel Debug | Supports immutable snapshots, forks, and execution diffs. |
+| **Iasmi** | Auto Architect | Turns natural-language descriptions into connected workflow graphs. |
+| **Eleini** | Conscious Arena | Consults three or more models in parallel and synthesizes their responses. |
+| **Loanna** | Guarded Browsing / Self Healing | Provides Johnson–Henriques validation with self-correction. |
+| **Edouardos** | Time Travel Debug | Supports immutable snapshots, forks, and execution diffs. |
 
 ## Visual workflow canvas
 
@@ -26,8 +26,8 @@ Ponos uses a node-based canvas. Each node represents an operation or data source
 Available node families include:
 
 - **AI Node** — run a selected AI model.
-- **Eleni** — orchestrate parallel model consultation and synthesis.
-- **Ioana** — apply validation and self-correction.
+- **Eleini** — orchestrate parallel model consultation and synthesis.
+- **Loanna** — apply validation and self-correction.
 - **Code Transform** — transform workflow data into code.
 - **GitHub Repository** — use a repository as an input source.
 - **HTTP Request** — make HTTP requests as part of a workflow.
@@ -82,7 +82,7 @@ Provider availability and model options depend on the configured provider and co
 1. Open Ponos.
 2. Connect one or more model providers using your own API credentials, or configure a supported local/open route.
 3. Test the connection and select the models you want to use.
-4. Start with a blank canvas or ask Yasmin to generate a graph from a description.
+4. Start with a blank canvas or ask Iasmi to generate a graph from a description.
 5. Add nodes, connect them, configure the workflow, and execute it.
 6. Inspect, compile, export, or route the results as needed.
 
