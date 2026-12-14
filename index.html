@@ -21,6 +21,8 @@
     .links a:hover{color:var(--ink)}
     .repo{border:1px solid var(--ink);padding:9px 15px;font-size:12px;letter-spacing:.02em}
     .repo:hover{background:var(--ink);color:var(--white)}
+    .tool-entry{background:var(--ink);color:var(--white);border-color:var(--ink)}
+    .tool-entry:hover{opacity:.78}
     .hero{padding:100px 0 92px;display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
     .eyebrow{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);display:flex;align-items:center;gap:12px}
     .eyebrow:before{content:"";width:28px;height:1px;background:var(--muted)}
@@ -96,7 +98,7 @@
       <nav class="links" aria-label="Navegação principal">
         <a href="#motores">Motores</a><a href="#arquitetura">Arquitetura</a><a href="#nos">Nós</a><a href="#machine-input">Machine Input</a><a href="#documentacao">Documentação</a>
       </nav>
-      <a class="repo" href="https://github.com/iams404/ponos-ai">Repositório ↗</a>
+      <div style="display:flex;align-items:center;gap:10px"><a class="repo tool-entry" href="https://ponos-builder.netlify.app/">Abrir ferramenta ↗</a><a class="repo" href="https://github.com/iams404/ponos-ai">Repositório ↗</a></div>
     </div>
   </header>
 
@@ -108,8 +110,8 @@
           <h1>Modelos diferentes.<br><span>Um único grafo.</span></h1>
           <p class="lead">Ponos é um ambiente visual para conectar modelos de IA, operações determinísticas e fontes de dados em fluxos que podem se ramificar, executar em paralelo e convergir.</p>
           <div class="actions">
-            <a class="button" href="#arquitetura">Entender a arquitetura <span>↗</span></a>
-            <a class="button secondary" href="https://github.com/iams404/ponos-ai">Explorar o projeto</a>
+            <a class="button" href="https://ponos-builder.netlify.app/">Abrir PONOS <span>↗</span></a>
+            <a class="button secondary" href="#arquitetura">Entender a arquitetura</a>
           </div>
         </div>
         <div class="diagram">
