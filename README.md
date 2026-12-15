@@ -69,7 +69,8 @@ Ponos usa BYOK (*Bring Your Own Key*). As credenciais armazenadas no navegador s
 
 ## Acessar
 
-- **[Página da Ponos](https://iams404.github.io/ponos-ai/)**
+- **[Página oficial da Ponos](https://iams404.github.io/ponos-ai/)**
+- **[Lançamento no Product Hunt](https://www.producthunt.com/posts/ponos)**
 - **[Repositório público](https://github.com/iams404/ponos-ai)**
 
 ---
