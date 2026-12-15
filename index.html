@@ -4,38 +4,78 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1f0eb">
-  <meta name="description" content="Ponos é um ambiente visual e gratuito para criar e executar fluxos de IA em grafos paralelos. Conecte modelos, APIs, dados e transformações determinísticas em um único canvas.">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="googlebot" content="index, follow, max-image-preview:large">
-  <meta name="keywords" content="Ponos, AI workflows, visual AI orchestration, parallel AI, graph workflows, BYOK, LLM tools">
+  <meta name="description" content="Ponos is a free visual AI workflow builder for parallel model orchestration. Build graph-based workflows with AI models, APIs, data, validation and deterministic transforms.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="keywords" content="Ponos, visual AI workflow builder, parallel AI orchestration, AI workflow graph, multi-model AI workflows, LLM orchestration, AI pipeline builder, DAG workflow, BYOK, free AI workflow builder">
+  <meta name="author" content="S404">
+  <meta name="application-name" content="Ponos">
   <link rel="canonical" href="https://iams404.github.io/ponos-ai/">
+  <link rel="alternate" hreflang="pt-BR" href="https://iams404.github.io/ponos-ai/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Ponos">
-  <meta property="og:title" content="Ponos — Orquestração visual de fluxos de IA">
-  <meta property="og:description" content="Crie e execute fluxos de IA em grafos paralelos. Conecte modelos, APIs, dados e transformações em um único canvas.">
+  <meta property="og:title" content="Ponos — Free Visual AI Workflow Builder">
+  <meta property="og:description" content="Build graph-based AI workflows. Orchestrate multiple models in parallel, validate outputs and connect APIs in one visual canvas.">
   <meta property="og:url" content="https://iams404.github.io/ponos-ai/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Ponos — Orquestração visual de fluxos de IA">
-  <meta name="twitter:description" content="Crie e execute fluxos de IA em grafos paralelos, com seus próprios provedores e chaves.">
-  <title>Ponos — Orquestração visual de fluxos de IA</title>
+  <meta name="twitter:title" content="Ponos — Free Visual AI Workflow Builder">
+  <meta name="twitter:description" content="Build graph-based AI workflows with parallel model orchestration, deterministic validation and your own API keys.">
+  <title>Ponos — Free Visual AI Workflow Builder &amp; Parallel AI Orchestration</title>
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Ponos",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Visual AI workflow builder and LLM orchestration tool",
+      "operatingSystem": "Web",
+      "inLanguage": ["en", "pt-BR"],
+      "url": "https://ponos-builder.netlify.app/",
+      "description": "Ponos is a free visual workspace for building and running graph-based AI workflows. Connect AI models, APIs, data sources and deterministic transformations; execute independent branches in parallel, validate outputs and compare results.",
+      "featureList": [
+        "Visual graph-based AI workflow builder",
+        "Parallel execution of independent AI model branches",
+        "Multi-model orchestration with a judge model",
+        "Deterministic output validation with JSON Schema, terms, Regex and character limits",
+        "DAG execution with dependency-aware scheduling",
+        "Batch, feedback loop, multi-slot and parameter sweep inputs",
+        "Bring your own API keys (BYOK)",
+        "Local Ollama provider support",
+        "Pipeline import, export and code compilation"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "sameAs": [
+        "https://www.producthunt.com/posts/ponos",
+        "https://github.com/iams404/ponos-ai"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Ponos",
+      "url": "https://iams404.github.io/ponos-ai/",
+      "inLanguage": "pt-BR"
+    }
+  ]
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Ponos",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Web",
-    "url": "https://ponos-builder.netlify.app/",
-    "description": "Ambiente visual gratuito para criar e executar fluxos de IA em grafos paralelos, conectando modelos, APIs, fontes de dados e transformações determinísticas.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "sameAs": [
-      "https://www.producthunt.com/posts/ponos",
-      "https://github.com/iams404/ponos-ai"
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"What is Ponos?","acceptedAnswer":{"@type":"Answer","text":"Ponos is a visual AI workflow builder. It lets developers create directed graph workflows that connect AI models, HTTP requests, data inputs, transformations and validation nodes."}},
+      {"@type":"Question","name":"Can Ponos run AI models in parallel?","acceptedAnswer":{"@type":"Answer","text":"Yes. Independent branches in the same dependency layer can run in parallel. Ponos can also send outputs from multiple models to a judge model for synthesis through its Eleini engine."}},
+      {"@type":"Question","name":"Is Ponos free?","acceptedAnswer":{"@type":"Answer","text":"Ponos is free to use. Users bring their own provider credentials (BYOK), and availability or usage costs of external model providers remain subject to those providers' terms."}},
+      {"@type":"Question","name":"Which AI providers does Ponos support?","acceptedAnswer":{"@type":"Answer","text":"The documented providers are OpenAI, Google Gemini, Anthropic, Groq, OpenRouter and Ollama for local model execution."}},
+      {"@type":"Question","name":"Does Ponos require an account?","acceptedAnswer":{"@type":"Answer","text":"Ponos is designed to work without a Ponos account. Provider access requires the user's own API credentials where applicable."}},
+      {"@type":"Question","name":"Can I validate AI workflow outputs?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Loanna validation engine supports JSON Schema, terms, regular expressions and character limits, with optional correction attempts."}}
     ]
   }
   </script>
@@ -265,6 +305,23 @@
           <article class="blueprint"><h3>Code Audit &amp; Refactor</h3><p>Auditoria de código e refatoração trabalham com o mesmo código; os achados alimentam a geração do patch.</p></article>
           <article class="blueprint"><h3>Multi-Agent Debate</h3><p>Dois modelos defendem posições diferentes; um terceiro sintetiza proposta e crítica.</p></article>
           <article class="blueprint"><h3>Git Diff → PR</h3><p>Analisa um diff e prepara uma descrição de Pull Request.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">08 / FAQ</div>
+          <div><h2>Visual AI workflow builder for parallel model orchestration.</h2><p class="section-intro">Ponos is a free graph-based workspace for developers who need to connect AI models, APIs, data sources and deterministic processing in one workflow.</p></div>
+        </div>
+        <div class="architecture" style="background:var(--line);border-color:var(--line)">
+          <article><h3>What is Ponos?</h3><p>Ponos is a visual AI workflow builder. It lets developers create directed graph workflows that connect AI models, HTTP requests, data inputs, transformations and validation nodes.</p></article>
+          <article><h3>Can Ponos run AI models in parallel?</h3><p>Yes. Independent branches in the same dependency layer can run in parallel. Ponos can also send outputs from multiple models to a judge model for synthesis through its Eleini engine.</p></article>
+          <article><h3>Is Ponos free?</h3><p>Ponos is free to use. Users bring their own provider credentials (BYOK), and availability or usage costs of external model providers remain subject to those providers' terms.</p></article>
+          <article><h3>Which AI providers does Ponos support?</h3><p>The documented providers are OpenAI, Google Gemini, Anthropic, Groq, OpenRouter and Ollama for local model execution.</p></article>
+          <article><h3>Does Ponos require an account?</h3><p>Ponos is designed to work without a Ponos account. Provider access requires the user's own API credentials where applicable.</p></article>
+          <article><h3>Can I validate AI workflow outputs?</h3><p>Yes. The Loanna validation engine supports JSON Schema, terms, regular expressions and character limits, with optional correction attempts.</p></article>
         </div>
       </div>
     </section>
