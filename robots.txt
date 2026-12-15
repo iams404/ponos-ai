@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iams404.github.io/ponos-ai/sitemap.xml
